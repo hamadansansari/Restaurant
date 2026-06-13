@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bismallah Restaurant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --gold:#C9A84C;
+    --dark:#1A0A00;
+    --maroon:#6B1A1A;
+    --cream:#FFF8EE;
+    --light-gold:#F5DFA0;
+    --text:#2D1800;
+  }
+  body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+  /* ===== NAVBAR ===== */
+  nav{background:var(--dark);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,0.5);}
+  .logo-nav{color:var(--gold);font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;padding:1rem 0;}
+  .nav-links{display:flex;gap:2rem;list-style:none;}
+  .nav-links a{color:#ccc;text-decoration:none;font-size:0.9rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:color 0.3s;}
+  .nav-links a:hover{color:var(--gold);}
+
+  /* ===== HERO ===== */
+  .hero{background:linear-gradient(135deg,#1A0A00 0%,#3D1A00 50%,#6B1A1A 100%);min-height:90vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:3rem 2rem;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+  .hero-content{position:relative;z-index:1;}
+  .bismallah-text{color:var(--gold);font-size:1.2rem;letter-spacing:4px;margin-bottom:1rem;font-weight:300;}
+  .hero h1{font-family:'Playfair Display',serif;font-size:4rem;color:#fff;font-weight:900;line-height:1.1;margin-bottom:1rem;}
+  .hero h1 span{color:var(--gold);}
+  .hero p{color:#ccc;font-size:1.1rem;margin-bottom:2rem;max-width:500px;margin-left:auto;margin-right:auto;}
+  .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+  .btn-gold{background:var(--gold);color:var(--dark);border:none;padding:0.9rem 2.5rem;font-size:1rem;font-weight:700;border-radius:50px;cursor:pointer;transition:all 0.3s;font-family:'Nunito',sans-serif;}
+  .btn-gold:hover{background:var(--light-gold);transform:translateY(-2px);}
+  .btn-outline{background:transparent;color:var(--gold);border:2px solid var(--gold);padding:0.9rem 2.5rem;font-size:1rem;font-weight:700;border-radius:50px;cursor:pointer;transition:all 0.3s;font-family:'Nunito',sans-serif;}
+  .btn-outline:hover{background:rgba(201,168,76,0.1);transform:translateY(-2px);}
+      
+  /* ===== SECTIONS ===== */
+  .section{padding:5rem 2rem;}
+  .section-title{text-align:center;margin-bottom:3rem;}
+  .section-title h2{font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--maroon);margin-bottom:0.5rem;}
+  .section-title .divider{width:60px;height:3px;background:var(--gold);margin:0.5rem auto;border-radius:2px;}
+  .section-title p{color:#666;font-size:1rem;}
+
+  /* ===== MENU ===== */
+  .menu-tabs{display:flex;justify-content:center;gap:1rem;margin-bottom:2.5rem;flex-wrap:wrap;}
+  .tab{padding:0.6rem 1.5rem;border:2px solid var(--maroon);border-radius:50px;cursor:pointer;font-weight:700;font-size:0.9rem;transition:all 0.3s;background:transparent;color:var(--maroon);font-family:'Nunito',sans-serif;}
+  .tab.active{background:var(--maroon);color:#fff;}
+  .tab:hover{background:var(--maroon);color:#fff;}
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;max-width:1100px;margin:0 auto;}
+  .menu-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);transition:all 0.3s;}
+  .menu-card:hover{transform:translateY(-6px);box-shadow:0 12px 35px rgba(107,26,26,0.15);}
+  .card-img{width:100%;height:180px;object-fit:cover;background:linear-gradient(135deg,var(--maroon),#3D1A00);display:flex;align-items:center;justify-content:center;font-size:4rem;}
+  .card-body{padding:1.25rem;}
+  .card-body h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--text);margin-bottom:0.4rem;}
+  .card-body p{color:#888;font-size:0.85rem;line-height:1.5;margin-bottom:0.8rem;}
+  .card-footer{display:flex;align-items:center;justify-content:space-between;}
+  .price{font-size:1.2rem;font-weight:700;color:var(--maroon);}
+  .add-btn{background:var(--maroon);color:#fff;border:none;padding:0.4rem 1rem;border-radius:20px;cursor:pointer;font-size:0.85rem;font-family:'Nunito',sans-serif;font-weight:600;transition:background 0.3s;}
+  .add-btn:hover{background:#8B2A2A;}
+  .tag{background:var(--gold);color:var(--dark);font-size:0.7rem;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:8px;}
+
+  /* ===== ABOUT ===== */
+  .about-section{background:var(--dark);color:#fff;}
+  .about-inner{display:flex;align-items:center;gap:4rem;max-width:1000px;margin:0 auto;flex-wrap:wrap;}
+  .about-text{flex:1;min-width:280px;}
+  .about-text h2{font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--gold);margin-bottom:1rem;}
+  .about-text p{color:#ccc;line-height:1.8;margin-bottom:1rem;}
+  .about-stats{display:flex;gap:2rem;margin-top:2rem;flex-wrap:wrap;}
+  .stat{text-align:center;}
+  .stat h3{font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);}
+  .stat p{color:#999;font-size:0.85rem;}
+  .about-visual{flex:1;min-width:280px;display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .feat-box{background:rgba(201,168,76,0.1);border:1px solid rgba(201,168,76,0.3);border-radius:12px;padding:1.5rem;text-align:center;}
+  .feat-box .icon{font-size:2rem;margin-bottom:0.5rem;}
+  .feat-box p{color:#ccc;font-size:0.85rem;}
+
+  /* ===== GALLERY ===== */
+  .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;max-width:1100px;margin:0 auto;}
+  .gallery-item{border-radius:12px;overflow:hidden;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:3.5rem;cursor:pointer;transition:transform 0.3s;}
+  .gallery-item:hover{transform:scale(1.03);}
+  .g1{background:linear-gradient(135deg,#8B2A2A,#3D1A00);}
+  .g2{background:linear-gradient(135deg,#3D1A00,#C9A84C);}
+  .g3{background:linear-gradient(135deg,#1A0A00,#6B1A1A);}
+  .g4{background:linear-gradient(135deg,#C9A84C,#8B2A2A);}
+  .g5{background:linear-gradient(135deg,#6B1A1A,#1A0A00);}
+  .g6{background:linear-gradient(135deg,#3D1A00,#8B2A2A);}
+
+  /* ===== CONTACT ===== */
+  .contact-section{background:var(--cream);}
+  .contact-inner{display:flex;gap:3rem;max-width:1000px;margin:0 auto;flex-wrap:wrap;}
+  .contact-info{flex:1;min-width:260px;}
+  .info-item{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem;}
+  .info-icon{width:48px;height:48px;background:var(--maroon);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+  .info-text h4{font-weight:700;color:var(--text);margin-bottom:0.25rem;}
+  .info-text p{color:#666;font-size:0.9rem;line-height:1.5;}
+  .contact-form{flex:1;min-width:260px;background:#fff;border-radius:16px;padding:2rem;box-shadow:0 4px 20px rgba(0,0,0,0.08);}
+  .contact-form h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--maroon);margin-bottom:1.5rem;}
+  .form-group{margin-bottom:1rem;}
+  .form-group label{display:block;font-weight:600;font-size:0.85rem;margin-bottom:0.4rem;color:var(--text);}
+  .form-group input,.form-group textarea{width:100%;padding:0.75rem 1rem;border:1.5px solid #e0d5c5;border-radius:8px;font-family:'Nunito',sans-serif;font-size:0.95rem;color:var(--text);background:#FAFAF8;transition:border 0.3s;}
+  .form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--maroon);}
+  .form-group textarea{height:100px;resize:vertical;}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--dark);color:#ccc;text-align:center;padding:2rem;}
+  footer p{margin-bottom:0.5rem;}
+  footer .footer-gold{color:var(--gold);}
+
+  /* ===== RESPONSIVE ===== */
+  @media(max-width:768px){
+    .hero h1{font-size:2.5rem;}
+    .nav-links{gap:1rem;}
+    .nav-links a{font-size:0.75rem;}
+    .about-inner{flex-direction:column;}
+  }
+  @media(max-width:480px){
+    nav{flex-direction:column;padding:1rem;}
+    .nav-links{flex-wrap:wrap;justify-content:center;gap:0.5rem;}
+    .hero h1{font-size:2rem;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <div class="logo-nav">🕌 Bismallah Restaurant</div>
+  <ul class="nav-links">
+    <li><a onclick="scrollToSection('hero')">Home</a></li>
+    <li><a onclick="scrollToSection('menu')">Menu</a></li>
+    <li><a onclick="scrollToSection('about')">About</a></li>
+    <li><a onclick="scrollToSection('gallery')">Gallery</a></li>
+    <li><a onclick="scrollToSection('contact')">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <p class="bismallah-text">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+    <h1>Bismallah<br/><span>Restaurant</span></h1>
+    <p>Authentic Pakistani &amp; Mughlai Cuisine — Har Niwala Mein Barakah</p>
+    <div class="hero-btns">
+      <button class="btn-gold" onclick="scrollToSection('menu')">Menu Dekhen</button>
+      <button class="btn-outline" onclick="scrollToSection('contact')">Table Book Karen</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section class="section" id="menu">
+  <div class="section-title">
+    <h2>Hamaara Menu</h2>
+    <div class="divider"></div>
+    <p>Swaad aur quality mein koi compromise nahi</p>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="tab active" onclick="filterMenu('all', this)">Sab</button>
+    <button class="tab" onclick="filterMenu('biryani', this)">Biryani</button>
+    <button class="tab" onclick="filterMenu('karahi', this)">Karahi</button>
+    <button class="tab" onclick="filterMenu('bbq', this)">BBQ</button>
+    <button class="tab" onclick="filterMenu('drinks', this)">Drinks</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+    <div class="menu-card" data-cat="biryani">
+      <div class="card-img">🍛</div>
+      <div class="card-body">
+        <h3>Special Chicken Biryani <span class="tag">Best Seller</span></h3>
+        <p>Dum mein paki hoi khaas biryani, 20+ masalon ka jaadu</p>
+        <div class="card-footer">
+          <span class="price">Rs. 550</span>
+          <button class="add-btn">Cart Mein Dalen</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-cat="biryani">
+      <div class="card-img">🍖</div>
+      <div class="card-body">
+        <h3>Mutton Biryani</h3>
+        <p>Naram gosht aur khushboodar chawal ka behtareen mix</p>
+        <div class="card-footer">
+          <span class="price">Rs. 750</span>
+          <button class="add-btn">Cart Mein Dalen</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-cat="karahi">
+      <div class="card-img">🥘</div>
+      <div class="card-body">
+        <h3>Chicken Karahi <span class="tag">Signature</span></h3>
+        <p>Taza tamatar, adrak aur haray masalon se bani lajawaab karahi</p>
+        <div class="card-footer">
+          <span class="price">Rs. 1,200</span>
+          <button class="add-btn">Cart Mein Dalen</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-cat="karahi">
+      <div class="card-img">🫕</div>
+      <div class="card-body">
+        <h3>Mutton Karahi</h3>
+        <p>Peshawari style mein bani gosht karahi, dum pakki</p>
+        <div class="card-footer">
+          <span class="price">Rs. 2,000</span>
+          <button class="add-btn">Cart Mein Dalen</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-cat="bbq">
+      <div class="card-img">🍢</div>
+      <div class="card-body">
+        <h3>Seekh Kebab <span class="tag">Hot</span></h3>
+        <p>Koilay ki aag par saiki hoi juicy seekh kebabs</p>
+        <div class="card-footer">
+          <span class="price">Rs. 400</span>
+          <button class="add-btn">Cart Mein Dalen</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-cat="bbq">
+      <div class="card-img">🍗</div>
+      <div class="card-body">
+        <h3>Tandoori Chicken</h3>
+        <p>Tandoor mein bhunn kar tayyar, saath chutney aur naan</p>
+        <div class="card-footer">
+          <span class="price">Rs. 900</span>
+          <button class="add-btn">Cart Mein Dalen</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-cat="drinks">
+      <div class="card-img">🥛</div>
+      <div class="card-body">
+        <h3>Mango Lassi</h3>
+        <p>Taza aam aur dahi se bani thandi meethi lassi</p>
+        <div class="card-footer">
+          <span class="price">Rs. 180</span>
+          <button class="add-btn">Cart Mein Dalen</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-card" data-cat="drinks">
+      <div class="card-img">🍵</div>
+      <div class="card-body">
+        <h3>Kashmiri Chai</h3>
+        <p>Gulabi rang ki mashoor Kashmiri chai, badaam aur pista ke saath</p>
+        <div class="card-footer">
+          <span class="price">Rs. 150</span>
+          <button class="add-btn">Cart Mein Dalen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="section about-section" id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <h2>Hamare Baare Mein</h2>
+      <p>Bismallah Restaurant 1985 se apne grahak aur unke khandan ki khidmat kar raha hai. Hamara maqsad sirf khana nahi, balki ek yadgar tajriba dena hai.</p>
+      <p>Har dish mein hamare baap daada ki recipes ka saya hai. Halal, fresh aur mast — yahi hamari pehchaan hai.</p>
+      <div class="about-stats">
+        <div class="stat"><h3>40+</h3><p>Saal ka Tajruba</p></div>
+        <div class="stat"><h3>150+</h3><p>Menu Items</p></div>
+        <div class="stat"><h3>500+</h3><p>Roz ke Grahak</p></div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="feat-box"><div class="icon">🕌</div><p>100% Halal</p></div>
+      <div class="feat-box"><div class="icon">👨‍🍳</div><p>Expert Chefs</p></div>
+      <div class="feat-box"><div class="icon">🌿</div><p>Fresh Masale</p></div>
+      <div class="feat-box"><div class="icon">🚚</div><p>Home Delivery</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="section" id="gallery">
+  <div class="section-title">
+    <h2>Hamari Gallery</h2>
+    <div class="divider"></div>
+    <p>Aankhon se bhi taste hota hai</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item g1">🍛</div>
+    <div class="gallery-item g2">🥘</div>
+    <div class="gallery-item g3">🍢</div>
+    <div class="gallery-item g4">🍗</div>
+    <div class="gallery-item g5">🥛</div>
+    <div class="gallery-item g6">🍵</div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="section contact-section" id="contact">
+  <div class="section-title">
+    <h2>Rabta Karen</h2>
+    <div class="divider"></div>
+    <p>Hum aapki khidmat ke liye hamesha tayyar hain</p>
+  </div>
+  <div class="contact-inner">
+    <div class="contact-info">
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div class="info-text">
+          <h4>Hamara Pata</h4>
+          <p>Main Bazar, Near Masjid-e-Noor<br/>Sukkur, Sindh, Pakistan</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div class="info-text">
+          <h4>Phone</h4>
+          <p>0300-1234567<br/>0711-9876543</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div class="info-text">
+          <h4>Aane ka Waqt</h4>
+          <p>Har Roz: Subah 8 baje se Raat 12 baje tak</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📧</div>
+        <div class="info-text">
+          <h4>Email</h4>
+          <p>bismallah.restaurant@gmail.com</p>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Paigham Bhejen</h3>
+      <div class="form-group">
+        <label>Aapka Naam</label>
+        <input type="text" placeholder="Jaise: Muhammad Ali"/>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="text" placeholder="0300-XXXXXXX"/>
+      </div>
+      <div class="form-group">
+        <label>Paigham</label>
+        <textarea placeholder="Aap kya poochna chahte hain ya reservation ke liye likhen..."></textarea>
+      </div>
+      <button class="btn-gold" style="width:100%;" onclick="submitForm()">Bhejen ✉️</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p class="footer-gold" style="font-family:'Playfair Display',serif;font-size:1.3rem;">🕌 Bismallah Restaurant</p>
+  <p>بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+  <p style="margin-top:1rem;font-size:0.85rem;">© 2025 Bismallah Restaurant — Sukkur, Sindh | Sab Rights Reserved</p>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  // Smooth scroll to section
+  function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Menu filter tabs
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.menu-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Contact form submit
+  function submitForm() {
+    alert('Shukriya! Aapka paigham mil gaya. Hum jald hi aapko contact karengy. 🙏');
+  }
+
+  // Add to cart button feedback
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+      this.textContent = '✓ Daal Diya!';
+      this.style.background = '#2E7D32';
+      setTimeout(() => {
+        this.textContent = 'Cart Mein Dalen';
+        this.style.background = '';
+      }, 2000);
+    });
+  });
+</script>
+
+</body>
+</html>
